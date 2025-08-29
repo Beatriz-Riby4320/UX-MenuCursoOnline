@@ -1,0 +1,191 @@
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  width:100%;
+}
+
+.App {
+  display: flex;
+  height: 100vh; /* Define a altura do App para 100% da janela do navegador */
+
+}
+
+
+.menu {
+  list-style: none;
+  display: column;
+  gap: 1rem;
+  display: flex;
+  flex-direction: column;
+  background-color: #2c6fd3;
+  padding: 1rem;
+  height: 100%;
+}
+
+.menu li {
+  position: relative;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  display: block;
+  font-weight: 500;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+
+/* Efeito visual ao passar o mouse ou focar com teclado */
+.menu a:hover,
+.menu a:focus {
+  background-color: #ffffff33;
+  outline: none;
+}
+
+/* Submenu oculto por padrão */
+.submenu {
+  list-style: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #3a7be0;
+  display: none;
+  min-width: 180px;
+  z-index: 1000;
+  padding: 0;
+  margin: 0;
+  border-radius: 4px;
+}
+/* Submenu lateral */
+.submenu.lateral {
+  top: 0;
+  left: 100%;
+}
+
+/* Exibir submenu ao passar o mouse ou focar */
+.dropdown:hover > .submenu,
+.dropdown:focus-within > .submenu {
+  display: block;
+}
+
+/* Estilo dos links do submenu */
+.submenu li a {
+  padding: 0.5rem 1rem;
+  color: white;
+  display: block;
+  transition: background-color 0.3s ease;
+}
+
+/* Efeito visual nos links do submenu */
+.submenu li a:hover,
+.submenu li a:focus {
+  background-color: #5591f2;
+  outline: none;
+}
+
+ul.menu {
+  width: 20%;
+  /* flex-shrink: 0;  Não é necessário, o Flexbox já faz o trabalho */
+  display: flex;
+  flex-direction: column;
+  background-color: #2c6fd3;
+  padding: 1rem;
+  margin: 0;
+  list-style: none;
+  box-sizing: border-box;
+}
+
+
+/* Espaço para o conteúdo não ficar escondido */
+main {
+  flex: 1; /* Permite que o conteúdo principal ocupe todo o espaço restante */
+  padding: 1rem;
+  box-sizing: border-box;
+  overflow-y: auto; /* Adiciona a barra de rolagem apenas à área de conteúdo */
+}
+
+
+/* Responsivo: mostra  em telas pequenas */
+@media (max-width: 600px) {
+  ul.menu {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0.5rem;
+  }
+
+  .menu a {
+    padding: 1rem;
+    width: 100%;
+  }
+
+  .submenu {
+    position: static;
+    display: none;
+  }
+
+  .dropdown:hover > .submenu,
+  .dropdown:focus-within > .submenu {
+    display: block;
+  }
+}
+.menu-header {
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px 20px;
+  background-color: #f8f8f8;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  padding: 5px 10px;
+  max-width: 250px;
+}
+
+.search-bar input {
+  border: none;
+  outline: none;
+  padding: 5px;
+  font-size: 14px;
+  flex: 1;
+}
+
+.search-bar button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+body.escurecido {
+  background-color: rgba(0, 0, 0, 0.6);
+  transition: background-color 0.3s ease;
+}
+body {
+  transition: background-color 0.3s ease;
+}
+
+.subdosub {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  background-color: #f1f1f1;
+  list-style: none;
+  padding: 4px;
+  display: none;
+ /* z-index: 1000;*/
+}
+
+.dropdown:hover > .subdosub,
+.dropdown:focus-within > .subdosub {
+  display: block;
+  background-color: #5591f2;
+  outline: none;
+}
